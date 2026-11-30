@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Girl — Ta'lim, Ingliz Tili va Kelajak Kasblari</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ec4899'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EAI%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- Kirish oynasi -->
+  <div id="loginScreen" class="login-screen" hidden>
+    <form id="loginForm" class="card login-card">
+      <h1><span class="accent">AI Girl</span> Learning & Career Hub</h1>
+      <p class="muted">Davom etish uchun ismingizni kiriting.</p>
+      <label for="loginName">Ismingiz</label>
+      <input id="loginName" type="text" minlength="2" maxlength="40" autocomplete="given-name" required placeholder="Masalan: Madina" />
+      <button class="primary" type="submit">Boshlash</button>
+      <p id="loginError" class="error-text" role="alert"></p>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <header>
+      <div class="brand">
+        <h1><span>AI Girl</span> Learning & Career Hub</h1>
+        <p>Qizlar uchun ingliz tili, AI savodxonligi va kelajak kasblari platformasi</p>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="pill">Salom, <strong id="nameVal">—</strong></div>
+        <div class="pill">Ball: <strong id="xpVal">0 XP</strong></div>
+        <div class="pill">Ketma-ketlik: <strong id="streakVal">0 kun</strong></div>
+        <div class="pill">Daraja: <strong id="levelVal">Aniqlanmagan</strong></div>
+        <button class="secondary" id="logoutBtn" type="button">Chiqish</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <nav role="tablist" aria-label="Bo‘limlar">
+        <button class="nav-btn active" role="tab" aria-selected="true" aria-controls="english" data-tab="english">1. AI Ingliz Tili</button>
+        <button class="nav-btn" role="tab" aria-selected="false" aria-controls="translate" data-tab="translate">2. Tarjimon</button>
+        <button class="nav-btn" role="tab" aria-selected="false" aria-controls="careers" data-tab="careers">3. Kelajak Kasblari</button>
+        <button class="nav-btn" role="tab" aria-selected="false" aria-controls="tasks" data-tab="tasks">4. Kundalik Vazifalar</button>
+        <button class="nav-btn" role="tab" aria-selected="false" aria-controls="level" data-tab="level">5. Darajani Aniqlash</button>
+        <button class="nav-btn" role="tab" aria-selected="false" aria-controls="mentor" data-tab="mentor">6. Mentor Nazorati</button>
+      </nav>
+
+      <main>
+        <!-- 1. AI Ingliz tili -->
+        <section id="english" class="panel active" role="tabpanel">
+          <div class="card">
+            <h2>AI Ingliz Tili Murabbiyi <span id="modeBadge" class="badge" hidden></span></h2>
+            <p class="muted">Ingliz tilida yozing — murabbiy javob beradi va grammatikani tushuntiradi. Har bir inglizcha xabar (kamida 3 so‘z) uchun +15 XP, kuniga 10 tagacha. <span id="chatLimitInfo"></span></p>
+            <div class="row" style="margin-bottom: 12px;">
+              <label class="sr-only" for="topicSelect">Mavzu</label>
+              <select id="topicSelect">
+                <option value="career">Mavzu: IT va kelajak kasblari (Interview & Tech)</option>
+                <option value="daily">Mavzu: Kundalik suhbat va o‘zini tanishtirish</option>
+                <option value="ielts">Mavzu: IELTS / Academic Speaking & Writing</option>
+              </select>
+            </div>
+            <div class="chat-box" id="chatBox" aria-live="polite"></div>
+            <form class="row" id="chatForm">
+              <label class="sr-only" for="chatInput">Xabar</label>
+              <input id="chatInput" type="text" maxlength="500" autocomplete="off" placeholder="Masalan: I want to learn Python and AI." />
+              <button class="primary" id="sendChatBtn" type="submit">Yuborish</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 2. Tarjimon -->
+        <section id="translate" class="panel" role="tabpanel">
+          <div class="card">
+            <h2>Tarjimon</h2>
+            <p class="muted">O‘zbek, ingliz va rus tillari o‘rtasida tarjima. Har bir tarjima +5 XP (kuniga 10 tagacha).</p>
+            <form id="translateForm">
+              <div class="row lang-row">
+                <label class="sr-only" for="srcLang">Qaysi tildan</label>
+                <select id="srcLang">
+                  <option value="uz">O‘zbekcha</option>
+                  <option value="en">Inglizcha</option>
+                  <option value="ru">Ruscha</option>
+                </select>
+                <button class="secondary swap" id="swapLangBtn" type="button" aria-label="Tillarni almashtirish">⇄</button>
+                <label class="sr-only" for="tgtLang">Qaysi tilga</label>
+                <select id="tgtLang">
+                  <option value="en">Inglizcha</option>
+                  <option value="uz">O‘zbekcha</option>
+                  <option value="ru">Ruscha</option>
+                </select>
+              </div>
+              <label class="sr-only" for="translateInput">Tarjima qilinadigan matn</label>
+              <textarea id="translateInput" maxlength="500" rows="4" placeholder="Matnni kiriting…"></textarea>
+              <div class="row space-between">
+                <span class="muted small" id="charCount">0 / 500</span>
+                <button class="primary" id="translateBtn" type="submit">Tarjima qilish</button>
+              </div>
+            </form>
+            <div class="translate-out" id="translateOut" aria-live="polite" hidden>
+              <p id="translateText"></p>
+              <div class="row space-between">
+                <span class="muted small" id="translateProvider"></span>
+                <button class="secondary" id="copyBtn" type="button">Nusxa olish</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Kelajak kasblari -->
+        <section id="careers" class="panel" role="tabpanel">
+          <div class="card">
+            <h2>Kelajak Kasblari Yo‘l Xaritasi</h2>
+            <p class="muted">Qiziqishingizni tanlang — yo‘nalish va ilk qadamlarni ko‘ring. Har bir yo‘nalish kuniga bir marta +10 XP.</p>
+            <div class="row" style="margin-bottom: 16px;">
+              <label class="sr-only" for="interestSelect">Qiziqish</label>
+              <select id="interestSelect">
+                <option value="ai">Sun’iy intellekt & Data tahlili</option>
+                <option value="design">UI/UX Dizayn & Mahsulot dizayni</option>
+                <option value="pm">IT Loyiha boshqaruvi (Product Manager)</option>
+              </select>
+              <button class="primary" id="generateRoadmapBtn" type="button">Yo‘l xaritani ko‘rsat</button>
+            </div>
+            <div class="grid-2" id="roadmapGrid"></div>
+          </div>
+        </section>
+
+        <!-- 4. Vazifalar -->
+        <section id="tasks" class="panel" role="tabpanel">
+          <div class="card">
+            <h2>Bugungi Rivojlanish Vazifalari</h2>
+            <p class="muted">Vazifalar har kuni yangilanadi. Ko‘pchiligi harakat bajarilganda avtomatik belgilanadi.</p>
+            <div id="taskList"></div>
+          </div>
+        </section>
+
+        <!-- 5. Daraja testi -->
+        <section id="level" class="panel" role="tabpanel">
+          <div class="card">
+            <h2>Ingliz Tili Darajasini Aniqlash</h2>
+            <p class="muted">12 ta savoldan iborat qisqa test (A1–C1). Daraja XP bilan emas, shu test natijasi bilan belgilanadi. Kuniga bir marta topshirish mumkin.</p>
+            <button class="primary" id="startTestBtn" type="button">Testni boshlash</button>
+            <form id="placementForm" hidden></form>
+            <div id="placementResult" class="result" aria-live="polite" hidden></div>
+          </div>
+        </section>
+
+        <!-- 6. Mentor -->
+        <section id="mentor" class="panel" role="tabpanel">
+          <div class="card">
+            <h2>Ishtirokchilar Progressi (Mentor Ko‘rinishi)</h2>
+            <p class="muted">Bu bo‘lim faqat mentorlar uchun. Serverda sozlangan mentor kalitini kiriting.</p>
+            <form class="row" id="mentorForm" style="margin-bottom: 14px;">
+              <label class="sr-only" for="mentorKey">Mentor kaliti</label>
+              <input id="mentorKey" type="password" autocomplete="off" placeholder="Mentor kaliti" />
+              <button class="primary" type="submit">Ko‘rish</button>
+            </form>
+            <p id="mentorError" class="error-text" role="alert"></p>
+            <div class="table-wrap">
+              <table id="mentorTable" hidden>
+                <thead>
+                  <tr>
+                    <th scope="col">Ishtirokchi</th>
+                    <th scope="col">Yo‘nalish</th>
+                    <th scope="col">Ingliz tili</th>
+                    <th scope="col">XP</th>
+                    <th scope="col">Ketma-ketlik</th>
+                    <th scope="col">Bugun (chat / tarjima)</th>
+                    <th scope="col">Oxirgi faollik</th>
+                  </tr>
+                </thead>
+                <tbody id="mentorBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
